@@ -21,7 +21,8 @@ the tenant URL and registered client ID through the client's connection setup.
 Keep secrets in the client's secure authentication settings.
 
 Already using version 1.x? Read the [migration guide](MIGRATION.md) before
-upgrading. The pinned 1.x ZIP remains available from GitHub Releases. The public
+upgrading. Version 1.x is end of life. Its historical ZIP remains available from
+GitHub Releases, with no maintained build or release pipeline. The public
 marketplace installs 2.0 under the same plugin name, `alation`.
 
 ## What You Can Do

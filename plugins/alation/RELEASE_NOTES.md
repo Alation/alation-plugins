@@ -3,8 +3,9 @@
 Bring Alation Console into your AI assistant with one skill and an assistant
 MCP connection. Search and curate the catalog, work with data products, create
 agents and workflows, and get Alation help. The 2.0 package uses one skill in place of the bundled CLI and
-task-specific skills. Version 1.x remains available through the existing source,
-installer, and latest-release channel. The public marketplace now installs 2.0.
+task-specific skills. Version 1.x is end of life. Its historical ZIP remains
+available, but its build, installer, and release pipeline have been retired.
+The public marketplace and current release pipeline use 2.0.
 
 ### Install From the Public Marketplace
 
@@ -26,5 +27,5 @@ These downloads contain example connection settings. Keep secrets out of them.
 See [setup instructions](https://github.com/Alation/alation-plugins/blob/main/plugins/alation/docs/setup.md)
 and [migration from 1.x](https://github.com/Alation/alation-plugins/blob/main/plugins/alation/MIGRATION.md).
 
-Keep a pinned 1.x release if you need its existing CLI workflows. Version 2
-retains the plugin name `alation`, so updating replaces its behavior.
+Version 2 retains the plugin name `alation`, so updating replaces its behavior.
+The archived 1.x download is retained for existing installations.

@@ -99,11 +99,12 @@ catalog link. Test the tasks your users need, including proposal review and any
 supported charts or attachments. Check restricted assets with an account that
 should not have access.
 
-## Version 1.x
+## Archived Version 1.x
 
-The public marketplace installs 2.0. To retain the CLI-based plugin, download the
+Version 1.x is end of life. Its build, installer, and release pipeline are retired.
+The public marketplace installs 2.0. The historical download is the
 [pinned 1.1.0 plugin ZIP](https://github.com/Alation/alation-plugins/releases/download/v1.1.0-23c1b1f/alation.zip)
-and install it through your client's plugin upload flow. See the
+for existing installations. See the
 [migration guide](../MIGRATION.md) before updating an existing installation.
 
 ## Maintainer ZIP Builds
