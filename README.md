@@ -37,17 +37,13 @@ your organization's tenant or credentials.
 See the [setup guide](plugins/alation/docs/setup.md) for connection requirements
 and [Console capabilities](plugins/alation/README.md#what-you-can-do) for tasks.
 
-## Keep Using Version 1.x
+## Archived Version 1.x
 
-The CLI-based 1.x plugin is available as a pinned release download:
+Version 1.x is end of life. It has no maintained build, installer, or release
+pipeline. Its historical ZIP remains available for existing installations:
 
-- [Download the 1.1.0 plugin ZIP](https://github.com/Alation/alation-plugins/releases/download/v1.1.0-23c1b1f/alation.zip).
-- [Version 1.1.0 release and Agent Skills ZIP](https://github.com/Alation/alation-plugins/releases/tag/v1.1.0-23c1b1f).
+[Download the archived 1.1.0 plugin ZIP](https://github.com/Alation/alation-plugins/releases/download/v1.1.0-23c1b1f/alation.zip).
 
-Install the legacy ZIP through your client's plugin upload flow. For Claude Code,
-extract the ZIP and load its directory with `claude --plugin-dir /absolute/path/to/alation`.
-The current public marketplace installs 2.0, so use the pinned ZIP to retain 1.x.
-
-Both versions use the name `alation`. Review the [migration guide](plugins/alation/MIGRATION.md)
-before updating an existing installation. The 1.x CLI source and build scripts
-remain at the repository root. The 2.0 source is in **plugins/alation/**.
+Use the marketplace for the current plugin. See the
+[migration guide](plugins/alation/MIGRATION.md) when moving from 1.x. The 2.0
+source is in **plugins/alation/**.

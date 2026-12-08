@@ -5,13 +5,12 @@ endpoint. Within this package, one `alation-assistant` skill takes the place of
 the bundled CLI and task-specific skills.
 
 The public marketplace now installs version 2.0 from **plugins/alation/**.
-Existing users can retain 1.x by installing the pinned legacy ZIP. The 1.x CLI
-source, installer, and build scripts remain available at the repository root.
+Version 1.x is end of life. Its historical ZIP remains available for existing
+installations, but its build, installer, and release pipeline are retired.
 
-## Choose When to Upgrade
+## Before You Upgrade
 
-Keep using your installed 1.x release if you need its existing CLI workflows.
-The version 1.1.0 release is available at
+The archived version 1.1.0 release is available at
 [v1.1.0-23c1b1f](https://github.com/Alation/alation-plugins/releases/tag/v1.1.0-23c1b1f).
 Download [that release's plugin ZIP](https://github.com/Alation/alation-plugins/releases/download/v1.1.0-23c1b1f/alation.zip).
 The unpinned public marketplace now selects version 2.0. Client update policies
@@ -51,8 +50,8 @@ If you installed 1.x as standalone Agent Skills, updating the plugin does not
 update those separate files. Use your client's skill management to remove or
 disable the old skills when you migrate. Keep one active route for each task.
 
-## Roll Back
+## Recover an Existing Installation
 
-Use the client's plugin management to replace version 2 with the pinned 1.x
-archive. Reconnect using the 1.x instructions. A version 2 host connection does
+If you need to recover an existing installation, use the client's plugin
+management to restore the archived 1.x ZIP. This restores an end-of-life version. Reconnect using the 1.x instructions. A version 2 host connection does
 not establish that the CLI is signed in.

@@ -15,32 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Test Console packaging and legacy installation
+      - name: Test Console packaging and marketplace
         working-directory: plugins/alation
         run: python3 -m unittest discover -s tests -v
-
-      - name: Build version 1.x packages
-        run: |
-          ./bin/build-plugin-zip.sh
-          ./bin/build-agent-skills.sh
-
-      - name: Check version 1.x package isolation
-        run: |
-          python3 - <<'PY'
-          import json
-          import zipfile
-
-          with zipfile.ZipFile("dist/alation.zip") as archive:
-              assert json.loads(archive.read(".claude-plugin/plugin.json"))["version"].startswith("1.")
-              assert "cli/__main__.py" in archive.namelist()
-              assert "skills/setup/SKILL.md" in archive.namelist()
-              assert ".git" not in archive.namelist()
-              assert not any(name.startswith("plugins/") for name in archive.namelist())
-          with zipfile.ZipFile("dist/agent-skills.zip") as archive:
-              assert "setup/scripts/cli/__main__.py" in archive.namelist()
-              assert "ask/scripts/cli/__main__.py" in archive.namelist()
-              assert not any(name.startswith("alation-assistant/") for name in archive.namelist())
-          PY
 
       - name: Build version 2 templates
         working-directory: plugins/alation
@@ -91,7 +68,7 @@ jobs:
               output.write(f"tag=v{version}-{revision}\n")
           PY
 
-      - name: Publish opt-in version 2 release
+      - name: Publish version 2 release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.meta.outputs.tag }}
@@ -99,6 +76,6 @@ jobs:
           gh release create "$RELEASE_TAG" \
             plugins/alation/dist/alation.zip plugins/alation/dist/alation.zip.sha256 \
             plugins/alation/dist/alation-compatibility.zip plugins/alation/dist/alation-compatibility.zip.sha256 \
-            --latest=false \
+            --latest \
             --title "Alation Console Plugin $RELEASE_TAG" \
             --notes-file plugins/alation/RELEASE_NOTES.md
