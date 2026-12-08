@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "alation",
+  "version": "2.0.0",
+  "description": "Use Alation Console to find data, understand catalog context, and review proposed changes in your AI client.",
+  "author": {
+    "name": "Alation",
+    "url": "https://www.alation.com/"
+  },
+  "homepage": "https://github.com/Alation/alation-plugins",
+  "repository": "https://github.com/Alation/alation-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "alation",
+    "console",
+    "data-catalog",
+    "metadata",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Alation",
+        "shortDescription": "Alation Console",
+        "longDescription": "Use Alation Console to find data, map project requirements to catalog assets, and identify metadata gaps. Review proposed changes and apply approved proposals through your Alation connection.",
+        "developerName": "Alation",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.alation.com/",
+        "brandColor": "#FF9900",
+        "defaultPrompt": [
+          "Find data for my question. Ask what I need, then search Alation and include catalog links.",
+          "Map my project's required tables and fields to Alation assets. Ask me for the requirements.",
+          "Find missing descriptions for a table or schema. Ask which one. Show the gaps without changing anything."
+        ],
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

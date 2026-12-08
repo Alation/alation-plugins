@@ -1,144 +1,77 @@
-name: Release
+name: Validate and release
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-and-release:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Get version and short SHA
-        id: meta
+      - name: Run offline packaging tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build unconfigured release templates
         run: |
-          version=$(jq -r '.version' .claude-plugin/plugin.json)
-          short_sha=$(git rev-parse --short HEAD)
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "short_sha=$short_sha" >> "$GITHUB_OUTPUT"
-          echo "release_tag=v${version}-${short_sha}" >> "$GITHUB_OUTPUT"
+          python3 tools/build_plugin.py
+          python3 tools/build_plugin.py --format compatibility --output dist/alation-compatibility.zip
 
-      - name: Validate Codex plugin manifest
-        run: |
-          test -z "$(find . -path ./.git -prune -o -type l -print -quit)"
-          test -f .codex-plugin/plugin.json
-          test -f .agents/plugins/marketplace.json
-          test "$(jq -r '.plugins[0].source.path' .agents/plugins/marketplace.json)" = "./"
-          test "$(jq -r '.name' .codex-plugin/plugin.json)" = "alation"
-          test "$(jq -r '.skills' .codex-plugin/plugin.json)" = "./skills/"
-          test "$(jq -r '.version' .codex-plugin/plugin.json)" = "$(jq -r '.version' .claude-plugin/plugin.json)"
-          test -f .mcp.json
-          test "$(jq -r '.mcpServers' .codex-plugin/plugin.json)" = "./.mcp.json"
-          test "$(jq -r '.mcpServers["alation-docs"].url' .mcp.json)" = "https://documentation.alation.com/mcp"
-          test -f assets/alation-icon.png
-          test -x scripts/run-cli
-          test -x skills/setup/scripts/run-cli
-
-      - name: Build plugin zip
-        run: ./bin/build-plugin-zip.sh
-
-      - name: Build portable agent skills
-        run: ./bin/build-agent-skills.sh
-
-      - name: Build release body
-        id: body
-        run: |
-          version="${{ steps.meta.outputs.version }}"
-          body="## Alation Plugin v${version}"$'\n\n'
-
-          description=$(jq -r '.description' .claude-plugin/plugin.json)
-          body+="${description}"$'\n\n'
-
-          body+="### Installation"$'\n\n'
-
-          body+="**Claude Code (recommended):**"$'\n'
-          body+="\`\`\`"$'\n'
-          body+="/plugin marketplace add Alation/alation-plugins"$'\n'
-          body+="/plugin install alation@alation-plugins"$'\n'
-          body+="\`\`\`"$'\n\n'
-
-          body+="**Codex plugin:**"$'\n'
-          body+="The release zip includes \`.codex-plugin/plugin.json\`, so \`alation\` can be installed through a configured Codex plugin marketplace flow."$'\n\n'
-
-          body+="**Claude Cowork:**"$'\n'
-          body+="##### Marketplace"$'\n'
-          body+="1. Go to \"Customize\" in the sidebar."$'\n'
-          body+="2. Click the \"+\" icon next to \"Personal Plugins\" and select \"Add marketplace\""$'\n'
-          body+="3. Add marketplace by URL: \`https://github.com/Alation/alation-plugins\`"$'\n'
-          body+="4. Install \`Alation\`"$'\n\n'
-          body+="##### Zip File"$'\n'
-          body+="1. Download \`alation.zip\` below."$'\n'
-          body+="2. Go to **Customize** in the sidebar."$'\n'
-          body+="3. Click the \"+\" icon next to \"Personal Plugins\" and select \"Upload plugin\""$'\n'
-          body+="4. Drag and drop or browse files to the downloaded zip file to install"$'\n\n'
-
-          # Agent Skills section
-          if [ -f dist/agent-skills.zip ]; then
-            body+="### Portable Agent Skills (Codex / Gemini CLI)"$'\n\n'
-            body+="Self-contained skills that work with any agent supporting the [Agent Skills](https://agentskills.io) format."$'\n'
-            body+="Each skill bundles the Alation CLI — no separate installation needed. Requires Python 3.10+."$'\n\n'
-
-            body+="**Quick install (interactive):**"$'\n'
-            body+="\`\`\`bash"$'\n'
-            body+="curl -fsSL https://raw.githubusercontent.com/Alation/alation-plugins/main/bin/install-agent-skills.sh | bash"$'\n'
-            body+="\`\`\`"$'\n\n'
-
-            body+="**Install globally:**"$'\n'
-            body+="\`\`\`bash"$'\n'
-            body+="curl -fsSL https://raw.githubusercontent.com/Alation/alation-plugins/main/bin/install-agent-skills.sh | bash -s -- --scope user"$'\n'
-            body+="\`\`\`"$'\n\n'
-
-            body+="**Snowflake Cortex Code:**"$'\n'
-            body+="Install agent skills using the quick install above, then register the skills directory with Cortex:"$'\n'
-            body+="\`\`\`bash"$'\n'
-            body+="cortex skill add ~/.agents/skills"$'\n'
-            body+="\`\`\`"$'\n'
-            body+="Verify the skills are available:"$'\n'
-            body+="\`\`\`bash"$'\n'
-            body+="cortex skill list"$'\n'
-            body+="\`\`\`"$'\n\n'
-
-            body+="Available skills: "
-            for d in dist/agent-skills/*/; do
-              [ -f "${d}/SKILL.md" ] || continue
-              body+="\`$(basename "$d")\` "
-            done
-            body+=$'\n'
-          fi
-
-          echo "$body" > dist/release-body.md
-
-      - name: Upload plugin artifact
+      - name: Upload templates
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: alation-plugin
           path: |
             dist/alation.zip
+            dist/alation.zip.sha256
+            dist/alation-compatibility.zip
+            dist/alation-compatibility.zip.sha256
 
-      - name: Upload agent-skills artifact
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
-        with:
-          name: agent-skills
-          path: dist/agent-skills/*/
-          if-no-files-found: ignore
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Create GitHub release
-        if: github.event_name == 'push'
+      - name: Build unconfigured release templates
+        run: |
+          python3 tools/build_plugin.py
+          python3 tools/build_plugin.py --format compatibility --output dist/alation-compatibility.zip
+
+      - name: Read release version
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          version = json.loads(Path("plugin.json").read_text())["version"]
+          if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+              raise SystemExit("Release version must be semantic version MAJOR.MINOR.PATCH.")
+          revision = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"tag=v{version}-{revision}\n")
+          PY
+
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          tag="${{ steps.meta.outputs.release_tag }}"
-
-          files=(dist/alation.zip)
-          [ -f dist/agent-skills.zip ] && files+=(dist/agent-skills.zip)
-
-          gh release create "$tag" \
-            "${files[@]}" \
-            --title "Alation Plugin $tag" \
-            --notes-file dist/release-body.md
+          gh release create "$RELEASE_TAG" \
+            dist/alation.zip dist/alation.zip.sha256 \
+            dist/alation-compatibility.zip dist/alation-compatibility.zip.sha256 \
+            --title "Alation Plugin $RELEASE_TAG" \
+            --notes-file .github/release-notes.md

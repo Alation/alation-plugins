@@ -1,10 +1,9 @@
 {
   "name": "alation",
-  "version": "1.1.0",
-  "description": "Alation platform skills: query data, explore catalogs, automate workflows, curate data products, configure AI agents, and look up Alation product and API documentation.",
+  "version": "2.0.0",
+  "description": "Use Alation Console to find data, understand catalog context, and review proposed changes in your AI client.",
   "author": {
-    "name": "Alation AI",
-    "email": "alation-ai-squad@alation.com",
+    "name": "Alation",
     "url": "https://www.alation.com/"
   },
   "homepage": "https://github.com/Alation/alation-plugins",
@@ -12,20 +11,18 @@
   "license": "Apache-2.0",
   "keywords": [
     "alation",
+    "console",
     "data-catalog",
-    "data-products",
-    "agents",
-    "workflows",
-    "tools",
-    "documentation"
+    "metadata",
+    "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.mcp.codex.json",
   "interface": {
     "displayName": "Alation",
-    "shortDescription": "Work with Alation data products, catalogs, agents, tools, and workflows.",
-    "longDescription": "Use Alation from Codex to query data products, search and browse catalog assets, configure AI agents and tools, automate workflows, curate data products and metadata, and search Alation product and API documentation.",
-    "developerName": "Alation AI",
+    "shortDescription": "Alation Console",
+    "longDescription": "Use Alation Console to find data, map project requirements to catalog assets, and identify metadata gaps. Review proposed changes and apply approved proposals through your Alation connection.",
+    "developerName": "Alation",
     "category": "Productivity",
     "capabilities": [
       "Interactive",
@@ -33,14 +30,14 @@
       "Write"
     ],
     "websiteURL": "https://www.alation.com/",
+    "brandColor": "#FF9900",
     "defaultPrompt": [
-      "Set up my Alation connection.",
-      "Find data products related to revenue.",
-      "Query an Alation data product.",
-      "How do I register an OAuth client in Alation?"
+      "Find data for my question. Ask what I need, then search Alation and include catalog links.",
+      "Map my project's required tables and fields to Alation assets. Ask me for the requirements.",
+      "Find missing descriptions for a table or schema. Ask which one. Show the gaps without changing anything."
     ],
-    "composerIcon": "./assets/alation-icon.png",
-    "logo": "./assets/alation-icon.png",
-    "brandColor": "#1D4ED8"
+    "logo": "./assets/icon.png",
+    "logoDark": "./assets/icon-dark.png",
+    "composerIcon": "./assets/icon.png"
   }
 }

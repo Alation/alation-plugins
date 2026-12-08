@@ -1,0 +1,53 @@
+# Migrate from Version 1.x
+
+Version 2 brings Alation Console into your AI client through the assistant MCP
+endpoint. It replaces the bundled CLI and task-specific skills with one
+`alation-assistant` skill.
+
+## Choose When to Upgrade
+
+Keep using your installed 1.x release if you need its existing CLI workflows.
+The version 1.1.0 release is available at
+[v1.1.0-23c1b1f](https://github.com/Alation/alation-plugins/releases/tag/v1.1.0-23c1b1f).
+Install that release's archive or pin that Git tag instead of following `main`
+or the latest release.
+
+Version 2 keeps the plugin name `alation`. Updating to it replaces the installed
+plugin's behavior. It is not a second plugin that runs beside 1.x under the
+same name.
+
+## What Changes
+
+| Version 1.x | Version 2.0 |
+| --- | --- |
+| Bundled Python CLI | Remote Console assistant MCP connection |
+| Task-specific skills and session hook | One `alation-assistant` skill |
+| CLI-managed OAuth setup | Administrator registration and host-managed user sign-in |
+| Local credential and token files | Host-managed connection credentials |
+| Separate product documentation MCP connection | Console assistant connection |
+
+Version 2 is not a command-for-command replacement for every CLI operation.
+Available tasks depend on Console capabilities, permissions, features, and
+credentials. Verify the workflows you need before upgrading your organization.
+
+## Upgrade
+
+1. Have an Alation administrator register OAuth clients for the target hosts
+   and build a configured ZIP using the [setup guide](docs/setup.md).
+2. Keep the 1.x release archive or pinned tag for rollback.
+3. Replace the plugin through your AI client's supported update flow. Confirm
+   that it loads the 2.0 version and the `alation-assistant` skill.
+4. Connect Alation in the host and sign in with your own account. Do not copy
+   CLI token files into the plugin or paste authorization redirects into chat.
+5. Test a catalog question and the workflows your organization needs before
+   making the update available more widely.
+
+If you installed 1.x as standalone Agent Skills, updating the plugin does not
+update those separate files. Use your client's skill management to remove or
+disable the old skills when you migrate. Keep one active route for each task.
+
+## Roll Back
+
+Use the client's plugin management to replace version 2 with the pinned 1.x
+archive. Reconnect using the 1.x instructions. A version 2 host connection does
+not establish that the CLI is signed in.
