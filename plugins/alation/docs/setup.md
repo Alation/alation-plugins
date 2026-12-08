@@ -28,8 +28,14 @@ accept secrets.
 
 ## 2. Build Your Organization's ZIP
 
-Clone this repository or download its source archive. From the repository root,
-replace the example tenant and client ID with your registration values:
+Clone this repository or download its source archive. Open **plugins/alation/**
+from the repository root:
+
+```bash
+cd plugins/alation
+```
+
+Replace the example tenant and client ID with your registration values:
 
 ```bash
 python3 tools/build_plugin.py \
@@ -63,6 +69,10 @@ Never pass a secret as a build argument.
 The ZIP contains your tenant URL and public client IDs. Distribute the configured
 ZIP through your organization's approved plugin channel. The public release ZIP
 remains an unconfigured template.
+
+Version 2.0 releases are opt-in and do not replace the repository's 1.x
+latest-release channel. Choose the version 2 assets from the Releases page or
+build them from this directory.
 
 ## 3. Install and Connect
 
