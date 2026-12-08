@@ -3,8 +3,8 @@
 ## Choose Your Version
 
 - **Console plugin 2.0:** use [the new package](https://github.com/Alation/alation-plugins/tree/main/plugins/alation) to
-  connect Console to Claude or Codex. Your administrator configures the ZIP
-  before installation.
+  bring Console to your AI assistant. Your administrator publishes the
+  configured plugin to your organization's marketplace.
 - **CLI plugin 1.x:** keep using the installation instructions below. The
   existing source, skills, marketplace entries, and installer paths remain
   available.

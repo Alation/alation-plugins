@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alation",
   "version": "2.0.0",
-  "description": "Use Alation Console to find data, understand catalog context, and review proposed changes in your AI client.",
+  "description": "Use Alation Console in your AI assistant to search and curate the catalog, work with data products, build agents and workflows, and get Alation help.",
   "author": {
     "name": "Alation",
     "url": "https://www.alation.com/"
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Alation",
         "shortDescription": "Alation Console",
-        "longDescription": "Use Alation Console to find data, map project requirements to catalog assets, and identify metadata gaps. Review proposed changes and apply approved proposals through your Alation connection.",
+        "longDescription": "Bring Alation Console into your AI assistant. Search and explore data, curate metadata and documents, work with data products, create agents, workflows, and schedules, and get Alation help. Review proposed changes before approving them.",
         "developerName": "Alation",
         "category": "Productivity",
         "capabilities": [
@@ -34,8 +34,8 @@
         "brandColor": "#FF9900",
         "defaultPrompt": [
           "Find data for my question. Ask what I need, then search Alation and include catalog links.",
-          "Map my project's required tables and fields to Alation assets. Ask me for the requirements.",
-          "Find missing descriptions for a table or schema. Ask which one. Show the gaps without changing anything."
+          "Find documentation gaps in a schema and draft improvements for review. Ask which schema.",
+          "Help me build an Alation agent or workflow. Ask about my goal and propose a plan before making changes."
         ],
         "logo": "./assets/icon.png",
         "logoDark": "./assets/icon-dark.png",

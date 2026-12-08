@@ -1,7 +1,8 @@
 ## Alation Plugin 2.0
 
-Bring Alation Console into Claude or Codex with one skill and an assistant MCP
-connection. This opt-in package uses one skill in place of the bundled CLI and
+Bring Alation Console into your AI assistant with one skill and an assistant
+MCP connection. Search and curate the catalog, work with data products, create
+agents and workflows, and get Alation help. This opt-in package uses one skill in place of the bundled CLI and
 task-specific skills. Version 1.x remains available through the existing source,
 marketplace, installer, and latest-release channel.
 
@@ -9,7 +10,9 @@ marketplace, installer, and latest-release channel.
 
 Both downloads are unconfigured templates. An administrator must supply the
 Alation tenant URL and manually registered OAuth client ID before distribution.
-Users sign in individually through their AI client.
+Administrators can generate a configured marketplace with `--marketplace-output`
+and publish it through their organization's plugin management controls. Users
+install Alation from that marketplace and sign in individually.
 
 - `alation.zip`: Agent Plugins root manifest, OpenAI OAuth extension, and Claude
   and Codex compatibility files.

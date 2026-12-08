@@ -1,7 +1,7 @@
 {
   "name": "alation",
   "version": "2.0.0",
-  "description": "Use Alation Console to find data, understand catalog context, and review proposed changes in your AI client.",
+  "description": "Use Alation Console in your AI assistant to search and curate the catalog, work with data products, build agents and workflows, and get Alation help.",
   "author": {
     "name": "Alation",
     "url": "https://www.alation.com/"

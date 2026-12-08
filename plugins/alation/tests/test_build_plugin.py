@@ -10,7 +10,15 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from tools.build_plugin import FILES, ROOT, VERSION, ZIP_TIMESTAMP, build, tenant_origin
+from tools.build_plugin import (
+    FILES,
+    ROOT,
+    VERSION,
+    ZIP_TIMESTAMP,
+    build,
+    build_marketplace,
+    tenant_origin,
+)
 
 
 class PluginBuildTests(unittest.TestCase):
@@ -123,6 +131,50 @@ class PluginBuildTests(unittest.TestCase):
                 archive.read("skills/alation-assistant/SKILL.md"),
                 (ROOT / "skills/alation-assistant/SKILL.md").read_bytes(),
             )
+
+    def test_configured_marketplace_resolves_both_clients_to_the_same_plugin(
+        self,
+    ) -> None:
+        output = self.root / "marketplace"
+        with self.assertRaises(ValueError):
+            build_marketplace(self.source, output)
+        build_marketplace(
+            self.source,
+            output,
+            tenant_url="https://catalog.example.com",
+            registered_client_id="example-client",
+        )
+        for name in (
+            ".claude-plugin/marketplace.json",
+            ".agents/plugins/marketplace.json",
+        ):
+            catalog = json.loads((output / name).read_bytes())
+            self.assertEqual(catalog["name"], "alation-console")
+            entry = catalog["plugins"][0]
+            self.assertEqual(entry["name"], "alation")
+            source = entry["source"]
+            relative = source if isinstance(source, str) else source["path"]
+            plugin = output / relative
+            self.assertEqual(
+                json.loads((plugin / "plugin.json").read_bytes())["version"], VERSION
+            )
+            server = json.loads((plugin / "mcp.json").read_bytes())["mcpServers"][
+                "alation-assistant"
+            ]
+            self.assertEqual(
+                server["url"], "https://catalog.example.com/ai/mcp/assistant/"
+            )
+            self.assertEqual(
+                {
+                    str(path.relative_to(plugin))
+                    for path in plugin.rglob("*")
+                    if path.is_file()
+                },
+                FILES,
+            )
+        with self.assertRaises(ValueError):
+            build_marketplace(self.source, output)
+        self.assertIn(b"tenant.example.com", (self.source / "mcp.json").read_bytes())
 
     def test_identity_and_asset_path_changes_are_rejected(self) -> None:
         for field, value in (("version", "9.9.9"), ("name", "another-plugin")):
