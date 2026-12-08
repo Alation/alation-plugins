@@ -37,9 +37,9 @@ credentials. Verify the workflows you need before upgrading your organization.
 ## Upgrade
 
 1. Have an Alation administrator register OAuth clients for the target hosts
-   and build a configured ZIP using the [setup guide](docs/setup.md).
+   and publish a configured Console marketplace using the [setup guide](docs/setup.md).
 2. Keep the 1.x release archive or pinned tag for rollback.
-3. Replace the plugin through your AI client's supported update flow. Confirm
+3. Install Alation from that marketplace through your AI client's update flow. Confirm
    that it loads the 2.0 version and the `alation-assistant` skill.
 4. Connect Alation in the host and sign in with your own account. Do not copy
    CLI token files into the plugin or paste authorization redirects into chat.

@@ -1,13 +1,16 @@
 ---
 name: alation-assistant
-description: "Use when the user wants to get started with Alation Console, discover data, map requirements to catalog assets, find tables or other data assets, explain catalog metadata, investigate data context, propose catalog edits, review or apply approved proposals, or prepare and send approved feedback."
+description: "Use Alation Console to search and explore data, map requirements, curate catalog metadata and Document Hub documents, work with data products, create agents, workflows, and schedules, get Alation help, review and apply approved proposals, or prepare approved feedback."
 ---
 
 # Alation Console
 
 This skill brings Alation Console into the host through the `alation` plugin.
-Use the user's Alation connection for catalog information, data investigations,
-proposals, and feedback.
+Use the user's Alation connection for Console tasks across catalog search and
+exploration, catalog curation, data products, Agent Studio, and Alation help.
+This includes metadata and Document Hub documents, lineage, curation rules,
+agents, workflows, and schedules when the tenant supports them. Available
+actions depend on permissions, enabled features, and configured credentials.
 The assistant endpoint is
 `/ai/mcp/assistant/`. This skill uses only these four tools, possibly prefixed
 by the host's connection name:
@@ -29,13 +32,13 @@ Use this introduction only when the user asks what they can do, asks how to get
 started, or invokes this skill without a task. For a specific task, go straight
 to the relevant workflow below.
 
-Briefly explain that Alation Console can help find and understand data in their
-Alation catalog, map project requirements to assets, and review proposed
-changes. Offer these three starting points:
+Briefly explain that this is Alation Console in their AI assistant. It can help
+find and understand data, curate the catalog, work with data products, create
+agents and workflows, and answer Alation questions. Offer these starting points:
 
 - Find data for my question. Ask what I need, then search Alation and include catalog links.
-- Map my project's required tables and fields to Alation assets. Ask me for the requirements.
-- Find missing descriptions for a table or schema. Ask which one. Show the gaps without changing anything.
+- Find documentation gaps in a schema and draft improvements for review. Ask which schema.
+- Help me build an Alation agent or workflow. Ask about my goal and propose a plan before making changes.
 
 Ask only for the business goal, requirements, or asset names needed for the
 chosen task. If the tools are unavailable, guide the user to the host's Connect
