@@ -1,19 +1,8 @@
 {
-  "name": "alation",
-  "version": "2.0.0",
-  "description": "Use Alation Console to find data, understand catalog context, and review proposed changes in your AI client.",
-  "author": {
-    "name": "Alation",
-    "url": "https://www.alation.com/"
-  },
-  "homepage": "https://github.com/Alation/alation-plugins",
-  "repository": "https://github.com/Alation/alation-plugins",
-  "license": "Apache-2.0",
-  "keywords": [
-    "alation",
-    "console",
-    "data-catalog",
-    "metadata",
-    "mcp"
-  ]
+    "name": "alation",
+    "description": "Alation platform skills: query data, explore catalogs, automate workflows, curate data products, configure AI agents, and look up Alation product and API documentation.",
+    "version": "1.1.0",
+    "homepage": "https://github.com/Alation/alation-plugins",
+    "repository": "https://github.com/Alation/alation-plugins",
+    "license": "Apache-2.0"
 }

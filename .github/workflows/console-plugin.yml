@@ -1,0 +1,104 @@
+name: Console plugin 2.0
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Test Console packaging and legacy installation
+        working-directory: plugins/alation
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build version 1.x packages
+        run: |
+          ./bin/build-plugin-zip.sh
+          ./bin/build-agent-skills.sh
+
+      - name: Check version 1.x package isolation
+        run: |
+          python3 - <<'PY'
+          import json
+          import zipfile
+
+          with zipfile.ZipFile("dist/alation.zip") as archive:
+              assert json.loads(archive.read(".claude-plugin/plugin.json"))["version"].startswith("1.")
+              assert "cli/__main__.py" in archive.namelist()
+              assert "skills/setup/SKILL.md" in archive.namelist()
+              assert ".git" not in archive.namelist()
+              assert not any(name.startswith("plugins/") for name in archive.namelist())
+          with zipfile.ZipFile("dist/agent-skills.zip") as archive:
+              assert "setup/scripts/cli/__main__.py" in archive.namelist()
+              assert "ask/scripts/cli/__main__.py" in archive.namelist()
+              assert not any(name.startswith("alation-assistant/") for name in archive.namelist())
+          PY
+
+      - name: Build version 2 templates
+        working-directory: plugins/alation
+        run: |
+          python3 tools/build_plugin.py
+          python3 tools/build_plugin.py --format compatibility --output dist/alation-compatibility.zip
+
+      - name: Upload version 2 templates
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: alation-console-plugin
+          path: |
+            plugins/alation/dist/alation.zip
+            plugins/alation/dist/alation.zip.sha256
+            plugins/alation/dist/alation-compatibility.zip
+            plugins/alation/dist/alation-compatibility.zip.sha256
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Build version 2 templates
+        working-directory: plugins/alation
+        run: |
+          python3 tools/build_plugin.py
+          python3 tools/build_plugin.py --format compatibility --output dist/alation-compatibility.zip
+
+      - name: Read release version
+        id: meta
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          version = json.loads(Path("plugins/alation/plugin.json").read_text())["version"]
+          if not re.fullmatch(r"2\.\d+\.\d+", version):
+              raise SystemExit("Expected a version 2 semantic version.")
+          revision = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"tag=v{version}-{revision}\n")
+          PY
+
+      - name: Publish opt-in version 2 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            plugins/alation/dist/alation.zip plugins/alation/dist/alation.zip.sha256 \
+            plugins/alation/dist/alation-compatibility.zip plugins/alation/dist/alation-compatibility.zip.sha256 \
+            --latest=false \
+            --title "Alation Console Plugin $RELEASE_TAG" \
+            --notes-file plugins/alation/RELEASE_NOTES.md

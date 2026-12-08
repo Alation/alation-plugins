@@ -1,12 +1,8 @@
 {
   "mcpServers": {
-    "alation-assistant": {
+    "alation-docs": {
       "type": "http",
-      "url": "https://tenant.example.com/ai/mcp/assistant/",
-      "oauth": {
-        "clientId": "REPLACE_WITH_REGISTERED_CLIENT_ID",
-        "callbackPort": 8765
-      }
+      "url": "https://documentation.alation.com/mcp"
     }
   }
 }

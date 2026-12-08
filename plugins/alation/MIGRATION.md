@@ -1,8 +1,12 @@
 # Migrate from Version 1.x
 
 Version 2 brings Alation Console into your AI client through the assistant MCP
-endpoint. It replaces the bundled CLI and task-specific skills with one
-`alation-assistant` skill.
+endpoint. Within this package, one `alation-assistant` skill takes the place of
+the bundled CLI and task-specific skills.
+
+The 1.x source, root marketplace entries, installer URLs, and latest-release
+channel remain available. Version 2 lives in **plugins/alation/** and is an
+explicit upgrade. Existing 1.x installations do not need to switch.
 
 ## Choose When to Upgrade
 
