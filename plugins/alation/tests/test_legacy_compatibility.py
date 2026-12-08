@@ -1,4 +1,4 @@
-"""Check that adding Console leaves the version 1.x installation route usable."""
+"""Check the public Console listing and retained version 1.x downloads."""
 
 from __future__ import annotations
 
@@ -16,7 +16,9 @@ REPOSITORY_ROOT = ROOT.parents[1]
 
 
 class LegacyCompatibilityTests(unittest.TestCase):
-    def test_root_plugin_and_marketplaces_still_select_version_one(self) -> None:
+    def test_public_marketplaces_list_only_version_two_and_keep_legacy_source(
+        self,
+    ) -> None:
         for name in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
             manifest = json.loads((REPOSITORY_ROOT / name).read_text())
             self.assertEqual(manifest["name"], "alation")
@@ -27,8 +29,24 @@ class LegacyCompatibilityTests(unittest.TestCase):
         codex = json.loads(
             (REPOSITORY_ROOT / ".agents/plugins/marketplace.json").read_text()
         )
-        self.assertEqual(claude["plugins"][0]["source"], "./")
-        self.assertEqual(codex["plugins"][0]["source"]["path"], "./")
+        self.assertEqual(len(claude["plugins"]), 1)
+        self.assertEqual(len(codex["plugins"]), 1)
+        for catalog in (claude, codex):
+            self.assertEqual(catalog["plugins"][0]["name"], "alation")
+            self.assertEqual(catalog["name"], "alation-plugins")
+        self.assertEqual(claude["plugins"][0]["source"], "./plugins/alation")
+        self.assertEqual(codex["plugins"][0]["source"]["path"], "./plugins/alation")
+        self.assertEqual(claude["plugins"][0]["version"], "2.0.0")
+        for manifest_path in (
+            "plugin.json",
+            ".claude-plugin/plugin.json",
+            ".codex-plugin/plugin.json",
+        ):
+            manifest = json.loads((ROOT / manifest_path).read_text())
+            self.assertEqual(manifest["name"], "alation")
+            self.assertEqual(manifest["version"], "2.0.0")
+        readme = (REPOSITORY_ROOT / "README.md").read_text()
+        self.assertIn("releases/download/v1.1.0-23c1b1f/alation.zip", readme)
         self.assertTrue((REPOSITORY_ROOT / "cli/__main__.py").is_file())
         self.assertTrue((REPOSITORY_ROOT / "skills/setup/SKILL.md").is_file())
         self.assertTrue((REPOSITORY_ROOT / "hooks/session-start").is_file())

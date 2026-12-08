@@ -29,7 +29,7 @@ jobs:
           test -z "$(find . -path ./.git -prune -o -type l -print -quit)"
           test -f .codex-plugin/plugin.json
           test -f .agents/plugins/marketplace.json
-          test "$(jq -r '.plugins[0].source.path' .agents/plugins/marketplace.json)" = "./"
+          test "$(jq -r '.plugins[0].source.path' .agents/plugins/marketplace.json)" = "./plugins/alation"
           test "$(jq -r '.name' .codex-plugin/plugin.json)" = "alation"
           test "$(jq -r '.skills' .codex-plugin/plugin.json)" = "./skills/"
           test "$(jq -r '.version' .codex-plugin/plugin.json)" = "$(jq -r '.version' .claude-plugin/plugin.json)"
@@ -57,26 +57,9 @@ jobs:
 
           body+="### Installation"$'\n\n'
 
-          body+="**Claude Code (recommended):**"$'\n'
-          body+="\`\`\`"$'\n'
-          body+="/plugin marketplace add Alation/alation-plugins"$'\n'
-          body+="/plugin install alation@alation-plugins"$'\n'
-          body+="\`\`\`"$'\n\n'
-
-          body+="**Codex plugin:**"$'\n'
-          body+="The release zip includes \`.codex-plugin/plugin.json\`, so \`alation\` can be installed through a configured Codex plugin marketplace flow."$'\n\n'
-
-          body+="**Claude Cowork:**"$'\n'
-          body+="##### Marketplace"$'\n'
-          body+="1. Go to \"Customize\" in the sidebar."$'\n'
-          body+="2. Click the \"+\" icon next to \"Personal Plugins\" and select \"Add marketplace\""$'\n'
-          body+="3. Add marketplace by URL: \`https://github.com/Alation/alation-plugins\`"$'\n'
-          body+="4. Install \`Alation\`"$'\n\n'
-          body+="##### Zip File"$'\n'
-          body+="1. Download \`alation.zip\` below."$'\n'
-          body+="2. Go to **Customize** in the sidebar."$'\n'
-          body+="3. Click the \"+\" icon next to \"Personal Plugins\" and select \"Upload plugin\""$'\n'
-          body+="4. Drag and drop or browse files to the downloaded zip file to install"$'\n\n'
+          body+="This is the legacy 1.x CLI plugin. The public marketplace installs Console 2.0."$'\n\n'
+          body+="Download \`alation.zip\` below and install it through your client's plugin upload flow."$'\n'
+          body+="For Claude Code, extract the ZIP and load its folder with \`claude --plugin-dir /absolute/path/to/alation\`."$'\n\n'
 
           # Agent Skills section
           if [ -f dist/agent-skills.zip ]; then
