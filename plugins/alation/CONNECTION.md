@@ -1,11 +1,13 @@
 # Alation Connection
 
-This repository contains example connection settings. An administrator must
-configure the tenant URL and manually registered OAuth client ID before
-distributing the plugin.
+Add the public Alation marketplace and install version 2.0. An administrator
+registers the OAuth client and configures the tenant connection in the AI
+assistant. Users sign in individually.
 
-Use `tools/build_plugin.py` to create a configured ZIP. See
-[Set Up the Alation Plugin](docs/setup.md) in the source repository.
+The public connection files contain example settings. They do not configure a
+customer tenant automatically. See [Set Up the Alation Plugin](docs/setup.md)
+for hosted connector setup and the local Codex connection command. No private
+marketplace or package build is required for marketplace distribution.
 
 ## Connection Files
 

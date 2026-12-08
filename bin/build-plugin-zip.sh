@@ -32,6 +32,7 @@ zip -r "$OUTPUT" . \
   -x ".DS_Store" \
   -x "*/.DS_Store" \
   -x ".agents/*" \
+  -x ".claude-plugin/marketplace.json" \
   -x "dist/*" \
   -x "bin/*" \
   -x ".github/*" \

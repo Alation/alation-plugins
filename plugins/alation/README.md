@@ -9,21 +9,20 @@ and the Alation brand assets. Each person signs in with their own Alation accoun
 
 ## Start Here
 
-1. **Administrators:** register OAuth clients and publish a configured marketplace
-   using the [setup guide](docs/setup.md).
-2. **Users:** install **Alation** from your organization's marketplace, connect
-   your Alation account, and sign in.
-3. Ask: *Find a table for monthly revenue. Explain its grain and key columns,
-   include catalog links, and do not change anything.*
+1. Add the public [Alation marketplace](https://github.com/Alation/alation-plugins)
+   to your AI assistant, or have your administrator make it available centrally.
+2. Install **Alation**. The marketplace has one listing, named `alation`, at 2.0.
+3. Configure your Alation tenant connection in your AI assistant and sign in with
+   your own Alation account. See the [setup guide](docs/setup.md).
 
-The source and release templates contain example connection settings. Your
-administrator configures the tenant URL and registered client IDs before
-publishing the plugin for users. No user edits to plugin files are required.
+Administrators don't need to build a package or publish another marketplace.
+Alation requires manual OAuth registration, so an administrator still supplies
+the tenant URL and registered client ID through the client's connection setup.
+Keep secrets in the client's secure authentication settings.
 
 Already using version 1.x? Read the [migration guide](MIGRATION.md) before
-upgrading. The CLI-based plugin remains at the repository root, with its existing
-marketplaces and installation paths. Version 2.0 uses a separate, opt-in
-marketplace. The plugin name remains `alation`.
+upgrading. The pinned 1.x ZIP remains available from GitHub Releases. The public
+marketplace installs 2.0 under the same plugin name, `alation`.
 
 ## What You Can Do
 
@@ -81,8 +80,8 @@ Plugins MCP schema.
 
 ## Build and Validate
 
-Python 3.10 or later is required to prepare a configured marketplace or ZIP.
-Users do not need Python to install Alation from their marketplace.
+Python 3.10 or later is required only for maintainers building release ZIPs.
+Marketplace installation does not require Python or a build.
 
 In a source checkout, open the version 2 package directory first:
 

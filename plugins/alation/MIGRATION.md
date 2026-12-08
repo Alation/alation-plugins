@@ -4,17 +4,18 @@ Version 2 brings Alation Console into your AI client through the assistant MCP
 endpoint. Within this package, one `alation-assistant` skill takes the place of
 the bundled CLI and task-specific skills.
 
-The 1.x source, root marketplace entries, installer URLs, and latest-release
-channel remain available. Version 2 lives in **plugins/alation/** and is an
-explicit upgrade. Existing 1.x installations do not need to switch.
+The public marketplace now installs version 2.0 from **plugins/alation/**.
+Existing users can retain 1.x by installing the pinned legacy ZIP. The 1.x CLI
+source, installer, and build scripts remain available at the repository root.
 
 ## Choose When to Upgrade
 
 Keep using your installed 1.x release if you need its existing CLI workflows.
 The version 1.1.0 release is available at
 [v1.1.0-23c1b1f](https://github.com/Alation/alation-plugins/releases/tag/v1.1.0-23c1b1f).
-Install that release's archive or pin that Git tag instead of following `main`
-or the latest release.
+Download [that release's plugin ZIP](https://github.com/Alation/alation-plugins/releases/download/v1.1.0-23c1b1f/alation.zip).
+The unpinned public marketplace now selects version 2.0. Client update policies
+determine when an existing marketplace installation receives the new version.
 
 Version 2 keeps the plugin name `alation`. Updating to it replaces the installed
 plugin's behavior. It is not a second plugin that runs beside 1.x under the
@@ -37,9 +38,9 @@ credentials. Verify the workflows you need before upgrading your organization.
 ## Upgrade
 
 1. Have an Alation administrator register OAuth clients for the target hosts
-   and publish a configured Console marketplace using the [setup guide](docs/setup.md).
+   and configure the tenant connection using the [setup guide](docs/setup.md).
 2. Keep the 1.x release archive or pinned tag for rollback.
-3. Install Alation from that marketplace through your AI client's update flow. Confirm
+3. Install Alation from the public marketplace through your client's update flow. Confirm
    that it loads the 2.0 version and the `alation-assistant` skill.
 4. Connect Alation in the host and sign in with your own account. Do not copy
    CLI token files into the plugin or paste authorization redirects into chat.

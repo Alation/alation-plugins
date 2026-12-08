@@ -4,13 +4,21 @@
     "name": "Alation AI",
     "email": "alation-ai-squad@alation.com"
   },
-  "description": "Official Alation plugins for Claude Code",
+  "description": "Alation Console for AI assistants",
   "plugins": [
     {
       "name": "alation",
-      "source": "./",
-      "description": "Query data, explore catalogs, configure AI agents, automate workflows, manage data products, and look up product and API docs",
-      "keywords": ["data-catalog", "data-products", "agents", "workflows", "tools", "alation"]
+      "source": "./plugins/alation",
+      "description": "Use Alation Console to search and curate the catalog, work with data products, build agents and workflows, and get Alation help.",
+      "keywords": [
+        "data-catalog",
+        "data-products",
+        "agents",
+        "workflows",
+        "tools",
+        "alation"
+      ],
+      "version": "2.0.0"
     }
   ]
 }

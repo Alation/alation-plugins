@@ -304,104 +304,27 @@ def main() -> None:
     parser.add_argument(
         "--format", choices=("portable", "compatibility"), default="portable"
     )
-    destination = parser.add_mutually_exclusive_group()
-    destination.add_argument("--output", type=Path)
-    destination.add_argument("--marketplace-output", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/alation.zip")
     args = parser.parse_args()
     try:
-        options = {
-            "tenant_url": args.tenant_url,
-            "registered_client_id": args.client_id,
-            "codex_client_id": args.codex_client_id,
-            "claude_port": args.claude_callback_port,
-            "codex_port": args.codex_callback_port,
-            "token_auth_method": args.token_auth_method,
-            "package_format": args.format,
-        }
-        if args.marketplace_output is not None:
-            build_marketplace(ROOT, args.marketplace_output, **options)
-            print(f"Built marketplace at {args.marketplace_output}")
-        else:
-            output = args.output or ROOT / "dist/alation.zip"
-            digest = build(ROOT, output, **options)
-            print(f"Built {output} (SHA-256: {digest})")
+        digest = build(
+            ROOT,
+            args.output,
+            tenant_url=args.tenant_url,
+            registered_client_id=args.client_id,
+            codex_client_id=args.codex_client_id,
+            claude_port=args.claude_callback_port,
+            codex_port=args.codex_callback_port,
+            token_auth_method=args.token_auth_method,
+            package_format=args.format,
+        )
+        print(f"Built {args.output} (SHA-256: {digest})")
     except (ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(2, f"Build failed: {exc}\n")
     if args.tenant_url is None:
         print(
             "Template only: configure the tenant URL and client ID before installing."
         )
-
-
-def build_marketplace(
-    root: Path,
-    output: Path,
-    *,
-    tenant_url: str | None = None,
-    registered_client_id: str | None = None,
-    codex_client_id: str | None = None,
-    claude_port: int = 8765,
-    codex_port: int = 8766,
-    token_auth_method: str | None = None,
-    package_format: str = "portable",
-) -> None:
-    """Create an opt-in catalog without changing the repository's 1.x catalog."""
-    if output.exists() or output.is_symlink():
-        raise ValueError("Output already exists. Choose a new output path.")
-    if not tenant_url or not registered_client_id:
-        raise ValueError(
-            "A marketplace requires a tenant URL and registered client ID."
-        )
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
-        staging = Path(temporary)
-        archive_path = staging / "alation.zip"
-        build(
-            root,
-            archive_path,
-            tenant_url=tenant_url,
-            registered_client_id=registered_client_id,
-            codex_client_id=codex_client_id,
-            claude_port=claude_port,
-            codex_port=codex_port,
-            token_auth_method=token_auth_method,
-            package_format=package_format,
-        )
-        catalog_root = staging / "marketplace"
-        plugin_root = catalog_root / "plugins/alation"
-        with zipfile.ZipFile(archive_path) as archive:
-            for name in archive.namelist():
-                path = plugin_root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(archive.read(name))
-        catalogs = {
-            ".claude-plugin/marketplace.json": {
-                "name": "alation-console",
-                "owner": {"name": "Alation"},
-                "description": "Alation Console in your AI assistant",
-                "plugins": [{"name": "alation", "source": "./plugins/alation"}],
-            },
-            ".agents/plugins/marketplace.json": {
-                "name": "alation-console",
-                "interface": {"displayName": "Alation Console"},
-                "plugins": [
-                    {
-                        "name": "alation",
-                        "source": {"source": "local", "path": "./plugins/alation"},
-                        "policy": {
-                            "installation": "AVAILABLE",
-                            "authentication": "ON_INSTALL",
-                        },
-                        "category": "Productivity",
-                    }
-                ],
-            },
-        }
-        for name, catalog in catalogs.items():
-            path = catalog_root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(json_bytes(catalog))
-        catalog_root.rename(output)
 
 
 if __name__ == "__main__":
