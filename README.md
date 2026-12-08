@@ -1,163 +1,105 @@
 # Alation Plugin
 
-AI coding agent plugin for the Alation platform. Query data products, explore catalogs, automate workflows, curate metadata, and configure AI agents — all through natural language.
+Bring Alation Console into Claude or Codex. Find data, understand catalog context,
+map project requirements to assets, and review proposed changes from your AI
+conversation.
 
-The latest plugin is always available from the [Releases](https://github.com/Alation/alation-plugins/releases/latest) page.
+Version 2.0 includes the `alation-assistant` skill, an MCP connection to Console,
+and the Alation brand assets. One configured plugin ZIP contains the Claude and
+Codex manifests. Each person signs in with their own Alation account.
 
-## Prerequisites
+## Start Here
 
-- Python 3.10+
-- An Alation instance with OAuth client registration (see Step 2 below)
+1. **Administrators:** register an OAuth client and build a configured ZIP using
+   the [setup guide](docs/setup.md).
+2. **Users:** install the ZIP supplied by your administrator, connect Alation in
+   your AI client, and sign in.
+3. Ask: *Find a table for monthly revenue. Explain its grain and key columns,
+   include catalog links, and do not change anything.*
 
-## Getting Started
+The repository and default release ZIP contain example connection settings.
+Configure your tenant URL and registered client ID before distributing or
+installing the plugin.
 
-### Step 1: Install the Plugin
+Already using version 1.x? Read the [migration guide](MIGRATION.md) before
+upgrading. The earlier CLI-based release remains available.
 
-#### Claude Code
+## What You Can Do
 
-Register the marketplace and install:
-```
-/plugin marketplace add Alation/alation-plugins
-/plugin install alation@alation-plugins
-```
+| Task | Example Prompt |
+| --- | --- |
+| Find and understand data | Find tables for monthly revenue. Compare their grain and key columns, and include catalog links. |
+| Map project requirements | Match the input requirements I provide to cataloged tables and columns. Explain the matches and flag gaps. |
+| Review documentation gaps | Find tables in a schema with missing descriptions. Draft descriptions from catalog context and show a proposal for review. |
 
-#### Claude Cowork
-##### Marketplace
-1. Go to "Customize" in the sidebar.
-2. Click the "+" icon next to "Personal Plugins" and select "Add marketplace"
-3. Add marketplace by URL: `https://github.com/Alation/alation-plugins`
-4. Install `Alation`
+Ask *What can I do with Alation?* for starting points. Available actions depend
+on your Alation permissions, enabled features, and configured credentials.
 
-> _Note: After adding a marketplace, you can check for updates or re-install plugins by clicking the "+" icon next to "Personal Plugins" and selecting "Browse Plugins", then navigating to the "Personal" tab and selecting the `alation-plugins` marketplace_
+The bundled skill guides four MCP tools:
 
-##### Zip File
-1. Download `alation.zip` from the [latest release](https://github.com/Alation/alation-plugins/releases/latest).
-2. Go to **Customize** in the sidebar.
-3. Click the "+" icon next to "Presonal Plugins" and select "Upload plugin"
-4. Drag and drop or browse files to the downloaded zip file to install
+- `alation_assistant_ask`
+- `alation_assistant_review_changes`
+- `alation_assistant_apply_changes`
+- `alation_assistant_provide_feedback`
 
-#### Codex Plugin
+## Authentication and Approvals
 
-Register the marketplace and install:
-```bash
-codex plugin marketplace add https://github.com/Alation/alation-plugins.git
-codex plugin add alation@alation-plugins
-```
+An Alation administrator registers the OAuth client manually. The plugin does
+not create registrations or include credentials. Client IDs are public
+configuration. Keep client secrets and tokens out of the package and enter a
+required secret only in your client's secure connection settings.
 
-On first use, ask Codex to set up Alation. Codex will prompt for your Alation
-base URL and OAuth client ID, then use a manual OAuth flow where you open an
-authorization URL and paste the final redirect URL back into chat. Depending on
-your Codex sandbox settings, the CLI may ask for approval before making network
-requests to your Alation instance.
+Review proposed edits before approving them. The ask tool can reach configured
+actions beyond staged catalog edits, so disabling the apply tool does not make
+the connection read-only. Ask for a proposal when you want to review an edit
+before execution. Feedback needs separate approval.
 
-#### Codex Agent Skills / Gemini CLI
+Alation stores the conversation and proposals created through the assistant.
+Your AI client's conversation storage and data-handling policies also apply.
+Downstream data access can use separately configured credentials.
 
-Install skills using the agent skills installer:
+## Client Compatibility
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Alation/alation-plugins/main/bin/install-agent-skills.sh | bash -s -- --scope user
-```
+The package includes an Agent Plugins root manifest and OpenAI-specific OAuth
+metadata, plus Claude and Codex compatibility manifests. Client support for
+installation, authentication, cards, charts, and downloads varies.
 
-This installs portable agent skills to `~/.agents/skills/`, which both Codex and Gemini CLI read automatically.
-Each skill bundles the Alation CLI — no separate installation needed.
+Claude and Codex are the target clients for this release. Other clients may
+require their own connection configuration. Contact Alation Support to discuss
+your client and use case.
 
-To install to the current project only:
-```bash
-curl -fsSL https://raw.githubusercontent.com/Alation/alation-plugins/main/bin/install-agent-skills.sh | bash -s -- --scope workspace
-```
+The [setup guide](docs/setup.md) explains the portable and compatibility build
+formats. The OAuth extension in `mcp.json` requires support from the consuming
+client. It is not a portable OAuth configuration defined by the base Agent
+Plugins MCP schema.
 
-#### Snowflake Cortex Code
+## Build and Validate
 
-Install agent skills the same way as Codex / Gemini CLI above, then register the skills directory with Cortex:
+Python 3.10 or later is required to build a ZIP. Users do not need Python to
+install the configured plugin.
 
-```bash
-cortex skill add ~/.agents/skills
-```
-
-Verify the skills are available:
-```bash
-cortex skill list
-```
-
-#### Other Platforms
-
-Any agent that supports the [Agent Skills](https://agentskills.io) format can use Alation skills.
-Run the install script above with `--scope user` or `--scope workspace` and point your agent at the resulting `.agents/skills/` directory.
-
-### Step 2: Register an OAuth Client
-
-The plugin uses OAuth to connect to your Alation instance. You (or an admin of your instance) will need to register an OAuth client if one doesn't exist already.
-
-1. Follow the instructions in [these docs](https://alation.github.io/agent-studio-docs/guides/authentication/user-initiated-auth/).
-2. Set the "Client Type" to `public`.
-3. Add `http://127.0.0.1:18722/callback` as an allowed redirect URL.
-4. Save the **client ID** — you'll need it in the next step.
-
-### Step 3: Authenticate
-
-Ask your agent to set up the Alation plugin. It will prompt you for:
-
-- **Base URL** — your instance URL, e.g. `https://your-alation-instance.alationcloud.com`
-- **Client ID** — from Step 2
-
-After that, it will open a browser window for you to log in.
-
-> **Cowork users:** The redirect page after login will not load. This is expected. Copy the full URL from that page and paste it back into the chat so Claude can finish authentication.
-
-## Usage Examples
-
-Once you're set up, just ask in natural language. Here are some things you can try:
-
-```
-What marketing data do we have?
-```
-```
-Search the catalog for anything related to "customer orders"
-```
-```
-What was our total revenue last quarter?
-```
-```
-Create an agent that can answer questions about our finance data
-```
-```
-Send me a summary of last week's sales every Monday
-```
-```
-Add a descriptions to the customer orders data product
-```
-```
-How do I register an OAuth client in Alation?
-```
-```
-What's the request body for the create data product API?
-```
-
-## Skills
-
-| Skill | What it does |
-|-------|-------------|
-| **ask** | Query data products, chat with AI agents, invoke tools |
-| **explore** | Search and browse the data catalog, data products, and marketplaces |
-| **configure** | Create and manage agents, tools, LLMs, and data source connections |
-| **automate** | Build, run, and schedule recurring workflows |
-| **curate** | Manage data products, publish to marketplaces, enrich catalog metadata |
-| **setup** | Configure credentials and authenticate with your Alation instance |
-| **docs** | Search Alation product documentation and REST API reference via the Alation Docs MCP server |
-
-### Alation Docs MCP Server
-
-The plugin bundles the public Alation Docs MCP server (`https://documentation.alation.com/mcp`, streamable HTTP, no auth). It is configured automatically for Claude Code, Cowork, and Codex plugin installs via `.mcp.json`. Tools:
-
-- `search_alation_docs`: semantic search across product docs, API guides, API reference, and recipes
-- `query_docs_filesystem_alation_docs`: read-only shell (`rg`, `cat`, `jq`, ...) over doc pages and OpenAPI specs
-- `submit_feedback`: sends feedback about a doc page to Alation's docs team. Only runs with your confirmation.
-
-For portable agent skills (Gemini CLI, Cortex, and others), add the server manually in your client's MCP settings using the URL above. Without it, the `docs` skill falls back to the `alamigo_agent`. Client commands:
+Build the unconfigured release template:
 
 ```bash
-# Claude Code
-claude mcp add --transport http alation-docs https://documentation.alation.com/mcp
-# Codex
-codex mcp add alation-docs --url https://documentation.alation.com/mcp
+python3 tools/build_plugin.py
 ```
+
+Run the packaging checks:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The builder includes only named plugin files. It excludes development tools,
+tests, local configuration, and unrelated files. It writes a SHA-256 checksum
+beside the ZIP.
+
+## Links
+
+- [Administrator and user setup](docs/setup.md)
+- [Migrate from version 1.x](MIGRATION.md)
+- [Connection settings](CONNECTION.md)
+- [Releases](https://github.com/Alation/alation-plugins/releases)
+- [Agent Plugins](https://agent-plugins.org/)
+- [Agent Skills](https://agentskills.io/)
+- [Model Context Protocol](https://modelcontextprotocol.io/)

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "alation-assistant": {
+      "type": "streamable-http",
+      "url": "https://tenant.example.com/ai/mcp/assistant/",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "REPLACE_WITH_REGISTERED_CLIENT_ID"
+            }
+          }
+        }
+      }
+    }
+  }
+}

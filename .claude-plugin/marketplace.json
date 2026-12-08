@@ -1,16 +1,21 @@
 {
   "name": "alation-plugins",
   "owner": {
-    "name": "Alation AI",
-    "email": "alation-ai-squad@alation.com"
+    "name": "Alation"
   },
-  "description": "Official Alation plugins for Claude Code",
+  "description": "Use Alation Console in your AI client. Configure your tenant connection before installing.",
   "plugins": [
     {
       "name": "alation",
       "source": "./",
-      "description": "Query data, explore catalogs, configure AI agents, automate workflows, manage data products, and look up product and API docs",
-      "keywords": ["data-catalog", "data-products", "agents", "workflows", "tools", "alation"]
+      "description": "Use Alation Console to find data, understand catalog context, and review proposed changes in your AI client.",
+      "keywords": [
+        "alation",
+        "console",
+        "data-catalog",
+        "metadata",
+        "mcp"
+      ]
     }
   ]
 }
