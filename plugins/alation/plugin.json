@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alation",
   "version": "2.0.0",
-  "description": "Use Alation Console in your AI assistant to search and curate the catalog, work with data products, build agents and workflows, and get Alation help.",
+  "description": "Bring Alation data product answers and Console actions into your AI assistant. Curate the catalog, create agents and workflows, and get Alation help.",
   "author": {
     "name": "Alation",
     "url": "https://www.alation.com/"
@@ -13,6 +13,7 @@
   "keywords": [
     "alation",
     "console",
+    "data-products",
     "data-catalog",
     "metadata",
     "mcp"
@@ -22,7 +23,7 @@
       "interface": {
         "displayName": "Alation",
         "shortDescription": "Alation Console",
-        "longDescription": "Bring Alation Console into your AI assistant. Search and explore data, curate metadata and documents, work with data products, create agents, workflows, and schedules, and get Alation help. Review proposed changes before approving them.",
+        "longDescription": "Combine Alation data product answers and Console actions with your assistant's project files and connected tools. Explore data and lineage, curate metadata and documents, create agents, workflows, and schedules, and get Alation help. Review proposed changes before approving them.",
         "developerName": "Alation",
         "category": "Productivity",
         "capabilities": [
@@ -33,7 +34,7 @@
         "websiteURL": "https://documentation.alation.com/en/latest/console/use-console-in-ai-assistants",
         "brandColor": "#FF9900",
         "defaultPrompt": [
-          "Find data for my question. Ask what I need, then search Alation and include catalog links.",
+          "Help me answer a business question with an Alation data product and draft a report from the results.",
           "Find documentation gaps in a schema and draft improvements for review. Ask which schema.",
           "Help me build an Alation agent or workflow. Ask about my goal and propose a plan before making changes."
         ],

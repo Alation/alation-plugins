@@ -1,8 +1,8 @@
 # Alation Plugin
 
-Bring Alation Console into your AI assistant. Search and explore data, curate
-the catalog, work with data products, create agents and workflows, and get
-Alation help from the same conversation.
+Bring Alation's data product answers and Console actions into the AI assistant
+you choose. Combine them with the project files, conversation, and other tools
+already available to that assistant.
 
 Version 2.0 includes the `alation-assistant` skill, an MCP connection to Console,
 and the Alation brand assets. Each person signs in with their own Alation account.
@@ -39,9 +39,9 @@ marketplace installs 2.0 under the same plugin name, `alation`.
 
 | Area | Examples |
 | --- | --- |
+| Data products | Answer business questions with eligible data products. Combine the results with your assistant's other context to draft an analysis or report. Propose and create products, and list them in a marketplace. |
 | Search and explore | Find and compare tables, columns, BI objects, documents, queries, and data products. Explore metadata and lineage. |
 | Curate the catalog | Update titles, descriptions, tags, custom fields, and stewards. Work with Document Hub documents, manual lineage, and Curation Automation rules. |
-| Data products | Ask questions against eligible products, propose and create products, and list them in a marketplace. |
 | Agent Studio | Create agents, workflows, and schedules by describing your goal. |
 | Help and support | Find Alation documentation, troubleshoot problems, and prepare support cases. |
 
@@ -63,10 +63,8 @@ not create registrations or include credentials. Client IDs are public
 configuration. Keep client secrets and tokens out of the package and enter a
 required secret only in your client's secure connection settings.
 
-Review proposed edits before approving them. The ask tool can reach configured
-actions beyond staged catalog edits, so disabling the apply tool does not make
-the connection read-only. Ask for a proposal when you want to review an edit
-before execution. Feedback needs separate approval.
+Review proposed changes before approving them. Ask for a proposal when you
+want to review an edit before execution. Feedback needs separate approval.
 
 Alation stores the conversation and proposals created through the assistant.
 Your AI client's conversation storage and data-handling policies also apply.
@@ -78,11 +76,14 @@ The package includes an Agent Plugins root manifest and OpenAI-specific OAuth
 metadata, plus Claude and Codex compatibility manifests. Client support for
 installation, authentication, cards, charts, and downloads varies.
 
-The skill follows the [Agent Skills standard](https://agentskills.io/home), and
-the server uses MCP. Claude and Codex are certified. Other compatible AI
-assistants should work, though installation, authentication, and interactive
-features depend on the client. Contact Alation Support for help with your
-client and use case.
+We've tested the Alation plugin with Claude and Codex. Its skill follows the
+[Agent Skills standard](https://agentskills.io/home), and its connection uses
+Model Context Protocol (MCP).
+
+Other assistants that support both standards should work. Authentication setup
+and interactive cards vary by client. Contact
+[Alation Support](https://documentation.alation.com/en/latest/welcome/About/ManageSupportCases)
+to discuss your preferred client and use case.
 
 The [setup guide](docs/setup.md) explains the portable and compatibility build
 formats. The OAuth extension in `mcp.json` requires support from the consuming
@@ -120,7 +121,6 @@ beside the ZIP.
 
 - [Administrator and user setup](docs/setup.md)
 - [Migrate from version 1.x](MIGRATION.md)
-- [Connection settings](CONNECTION.md)
 - [Releases](https://github.com/Alation/alation-plugins/releases)
 - [Agent Plugins](https://agent-plugins.org/)
 - [Agent Skills](https://agentskills.io/)

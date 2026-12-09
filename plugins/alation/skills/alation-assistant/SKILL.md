@@ -1,16 +1,19 @@
 ---
 name: alation-assistant
-description: "Use Alation Console to search and explore data, map requirements, curate catalog metadata and Document Hub documents, work with data products, create agents, workflows, and schedules, get Alation help, review and apply approved proposals, or prepare approved feedback."
+description: "Use Alation data products to answer business questions and help draft analyses or reports. Use Console to search and explore data, map requirements, curate metadata and documents, create agents, workflows, and schedules, get Alation help, review and apply approved proposals, or prepare approved feedback."
 ---
 
 # Alation Console
 
 This skill brings Alation Console into the host through the `alation` plugin.
-Use the user's Alation connection for Console tasks across catalog search and
-exploration, catalog curation, data products, Agent Studio, and Alation help.
-This includes metadata and Document Hub documents, lineage, curation rules,
-agents, workflows, and schedules when the tenant supports them. Available
-actions depend on permissions, enabled features, and configured credentials.
+Use the user's Alation connection for data product answers and Console tasks
+across catalog search and exploration, catalog curation, Agent Studio, and
+Alation help. Supported tasks include metadata and Document Hub documents,
+lineage, curation rules, agents, workflows, and schedules when the tenant
+supports them. Available actions depend on permissions, enabled features, and
+configured credentials.
+The host can combine the answers with project files and other connected tools
+the user has made available.
 The assistant endpoint is
 `/ai/mcp/assistant/`. This skill uses only these four tools, possibly prefixed
 by the host's connection name:
@@ -33,10 +36,12 @@ started, or invokes this skill without a task. For a specific task, go straight
 to the relevant workflow below.
 
 Briefly explain that this is Alation Console in their AI assistant. It can help
-find and understand data, curate the catalog, work with data products, create
-agents and workflows, and answer Alation questions. Offer these starting points:
+answer business questions with data products, find and understand data, curate
+the catalog, create agents and workflows, and answer Alation questions. The host
+can combine Alation's answers with other available context to draft an analysis
+or report. Offer these starting points:
 
-- Find data for my question. Ask what I need, then search Alation and include catalog links.
+- Help me answer a business question with an Alation data product and draft a report from the results.
 - Find documentation gaps in a schema and draft improvements for review. Ask which schema.
 - Help me build an Alation agent or workflow. Ask about my goal and propose a plan before making changes.
 

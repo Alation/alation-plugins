@@ -114,9 +114,11 @@ class PluginBuildTests(unittest.TestCase):
                     "alation-assistant"
                 ]
                 self.assertEqual(
+                    server["url"], "https://catalog.example.com/ai/mcp/assistant/"
+                )
+                self.assertEqual(
                     server["oauth"], {"clientId": identifier, "callbackPort": port}
                 )
-            self.assertIn(b"https://catalog.example.com", archive.read("CONNECTION.md"))
         self.assertEqual((self.source / "mcp.json").read_bytes(), original)
 
     def test_compatibility_build_keeps_adapters_and_shared_skill(self) -> None:
