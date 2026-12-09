@@ -13,12 +13,22 @@ and the Alation brand assets. Each person signs in with their own Alation accoun
    to your AI assistant, or have your administrator make it available centrally.
 2. Install **Alation**. The marketplace has one listing, named `alation`, at 2.0.
 3. Configure your Alation tenant connection in your AI assistant and sign in with
-   your own Alation account. See the [setup guide](docs/setup.md).
+   your own Alation account. See [Install and Connect](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/install).
 
 Administrators don't need to build a package or publish another marketplace.
 Alation requires manual OAuth registration, so an administrator still supplies
 the tenant URL and registered client ID through the client's connection setup.
 Keep secrets in the client's secure authentication settings.
+
+## Documentation
+
+- [Console in AI Assistants](https://documentation.alation.com/en/latest/console/use-console-in-ai-assistants): Explore use cases and choose where to start.
+- [Set Up the Plugin](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/admin-setup): Configure the marketplace, OAuth client, and tenant connection for your team.
+- [Install and Connect](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/install): Install Alation, sign in, and check the connection.
+- [Use Console in Your AI Assistant](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/using-the-skills): Provide context, review changes, and work with results.
+- [Troubleshoot the Plugin](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/troubleshooting): Resolve installation, sign-in, and usage issues.
+
+## Upgrading From Version 1.x
 
 Already using version 1.x? Read the [migration guide](MIGRATION.md) before
 upgrading. Version 1.x is end of life. Its historical ZIP remains available from

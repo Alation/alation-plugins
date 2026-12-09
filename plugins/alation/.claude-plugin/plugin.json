@@ -6,7 +6,7 @@
     "name": "Alation",
     "url": "https://www.alation.com/"
   },
-  "homepage": "https://github.com/Alation/alation-plugins",
+  "homepage": "https://documentation.alation.com/en/latest/console/use-console-in-ai-assistants",
   "repository": "https://github.com/Alation/alation-plugins",
   "license": "Apache-2.0",
   "keywords": [
