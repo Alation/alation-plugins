@@ -34,8 +34,13 @@ tenant connection in your AI assistant. Each user signs in with their own
 Alation account. The public plugin contains example connection settings, not
 your organization's tenant or credentials.
 
-See the [setup guide](plugins/alation/docs/setup.md) for connection requirements
-and [Console capabilities](plugins/alation/README.md#what-you-can-do) for tasks.
+## Documentation
+
+- [Console in AI Assistants](https://documentation.alation.com/en/latest/console/use-console-in-ai-assistants): Explore use cases and choose where to start.
+- [Set Up the Plugin](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/admin-setup): Configure the marketplace, OAuth client, and tenant connection for your team.
+- [Install and Connect](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/install): Install Alation, sign in, and check the connection.
+- [Use Console in Your AI Assistant](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/using-the-skills): Provide context, review changes, and work with results.
+- [Troubleshoot the Plugin](https://documentation.alation.com/en/latest/agentstudio/integrations/plugins/troubleshooting): Resolve installation, sign-in, and usage issues.
 
 ## Archived Version 1.x
 
