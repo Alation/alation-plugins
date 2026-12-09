@@ -1,7 +1,8 @@
 # Alation Plugin
 
-Use Alation Console in your AI assistant. Search and curate the catalog, work
-with data products, create agents and workflows, and get Alation help.
+Bring Alation's data product answers and Console actions into the AI assistant
+you choose. Combine them with the project files, conversation, and other tools
+already available to that assistant.
 
 ## Install Version 2.0
 

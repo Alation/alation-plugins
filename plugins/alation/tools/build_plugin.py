@@ -38,7 +38,6 @@ FILES = frozenset(
         ".mcp.codex.json",
         "skills/alation-assistant/SKILL.md",
         "README.md",
-        "CONNECTION.md",
         "MIGRATION.md",
         "LICENSE",
         "docs/setup.md",
@@ -254,17 +253,6 @@ def build(
             },
         }
     )
-    if tenant_url is not None:
-        payload["CONNECTION.md"] += (
-            "\n## Configured Build\n\n"
-            f"- Tenant: `{origin}`\n"
-            f"- Assistant endpoint: `{endpoint}`\n"
-            f"- Claude client ID: `{claude_client}`\n"
-            f"- Codex client ID: `{codex_client}`\n\n"
-            "These client IDs are public configuration. Register the exact redirect "
-            "used by each host. Supply any required secret only in that host's "
-            "secure connection settings.\n"
-        ).encode()
     if package_format == "compatibility":
         del payload["plugin.json"], payload["mcp.json"]
     output.parent.mkdir(parents=True, exist_ok=True)
