@@ -43,7 +43,7 @@ marketplace installs 2.0 under the same plugin name, `alation`.
 | Search and explore | Find and compare tables, columns, BI objects, documents, queries, and data products. Explore metadata and lineage. |
 | Curate the catalog | Update titles, descriptions, tags, custom fields, and stewards. Work with Document Hub documents, manual lineage, and Curation Automation rules. |
 | Agent Studio | Create agents, workflows, and schedules by describing your goal. |
-| Help and support | Find Alation documentation, troubleshoot problems, and prepare support cases. |
+| Help and support | Ask Console about Alation product features and APIs, find documentation, troubleshoot problems, and prepare support cases. |
 
 Ask *What can I do with Alation?* for starting points. Available actions depend
 on your Alation permissions, enabled features, and configured credentials.

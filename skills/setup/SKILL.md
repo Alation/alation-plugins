@@ -163,7 +163,7 @@ Instead: Ask for just the corrected value and re-run `setup credentials` with al
 
 **Mistake:** Explaining OAuth client registration from memory.
 Why it seems reasonable: the steps seem standard.
-Instead: Look up the current registration steps via the `docs` skill and cite the link.
+Instead: Direct the user to the [OAuth registration guide](https://documentation.alation.com/en/latest/agentstudio/security/authentication/user-initiated-auth). Do not guess the registration settings.
 
 ## Red Flags
 - "Let me try connecting to the API directly" — always use the CLI, never raw API calls.

@@ -28,7 +28,7 @@ same name.
 | Task-specific skills and session hook | One `alation-assistant` skill |
 | CLI-managed OAuth setup | Administrator registration and host-managed user sign-in |
 | Local credential and token files | Host-managed connection credentials |
-| Separate product documentation MCP connection | Console assistant connection |
+| Product and API help through a dedicated skill | Product and API help through Console |
 
 Version 2 is not a command-for-command replacement for every CLI operation.
 Available tasks depend on Console capabilities, permissions, features, and
