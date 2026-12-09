@@ -20,7 +20,6 @@
     "documentation"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Alation",
     "shortDescription": "Work with Alation data products, catalogs, agents, tools, and workflows.",

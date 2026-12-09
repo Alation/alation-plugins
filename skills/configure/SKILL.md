@@ -108,7 +108,7 @@ Instead: Authentication is handled automatically by credentials.local. If auth f
 
 **Mistake:** Guessing at agent, tool, or LLM config fields when the API rejects a payload.
 Why it seems reasonable: the validation error usually hints at the fix.
-Instead: Check the documented request schema via the `docs` skill before retrying.
+Instead: Ask `alamigo_agent` for the documented request schema through the `ask` skill before retrying.
 
 ## Next Steps
 

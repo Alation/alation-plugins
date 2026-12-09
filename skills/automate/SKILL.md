@@ -122,7 +122,7 @@ Instead: Run `scripts/run-cli agent get <uuid>` and check `input_json_schema`. C
 
 **Mistake:** Guessing workflow or schedule fields after an unexpected API error.
 Why it seems reasonable: the flow JSON looks close to correct.
-Instead: Check the documented workflows API contract via the `docs` skill first.
+Instead: Ask `alamigo_agent` for the documented workflows API contract through the `ask` skill before retrying.
 
 ## Sharing URLs
 

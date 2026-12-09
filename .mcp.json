@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "alation-docs": {
-      "type": "http",
-      "url": "https://documentation.alation.com/mcp"
-    }
-  }
-}

@@ -75,7 +75,7 @@ Instead: `deliverySystems.type` must be lowercase `"sql"`. The `dataAccess[].typ
 
 **Mistake:** Guessing at data product spec fields or API behavior after an unexpected validation error.
 Why it seems reasonable: the error message names the field.
-Instead: Check the documented contract via the `docs` skill before guessing.
+Instead: Ask `alamigo_agent` for the documented contract through the `ask` skill before retrying.
 
 ## Next Steps
 
