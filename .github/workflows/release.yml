@@ -1,4 +1,4 @@
-name: Console plugin 2.0
+name: Release
 
 on:
   pull_request:
