@@ -1,0 +1,4 @@
+# Managed by Alation/octoinfra.
+# Source: infrastructure/plans/repositories/alation-plugins/codeowners.yaml
+# Direct edits are blocked. To change ownership, open a PR on that file.
+* @Alation/squad-alation-ai
